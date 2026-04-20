@@ -76,7 +76,7 @@ export function ConstructionManager({ sequences }: ConstructionManagerProps) {
                 <div className="flex justify-between text-xs text-slate-500">
                   <span>Progress: {sequence.steps.filter(s => s.completed).length}/{sequence.steps.length} steps</span>
                   <span>
-                    {isCurrent && currentStep && `Next: ${Math.floor(currentStep.duration / 60)}m ${currentStep.duration % 60}s`}
+                    {currentStep && !currentStep.completed && `Next: ${Math.floor(currentStep.duration / 60)}m ${currentStep.duration % 60}s`}
                   </span>
                 </div>
               </div>
